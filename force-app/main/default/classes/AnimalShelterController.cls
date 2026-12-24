@@ -46,7 +46,7 @@ public with sharing class AnimalShelterController {
             List<Animal__c> result = [
                                         SELECT Id, Name__c, Status__c, Type__c, Age_Range__c, 
                                         Sex__c, Color__c, Size__c, Breed__c, Photo_URL__c, 
-                                        (SELECT Id, Observations__c, Special_Observations__c, Presentation__c FROM Animal_Details__r)
+                                        (SELECT Id, Observations__c, Presentation__c FROM Animal_Details__r)
                                         FROM Animal__c
                                         ORDER BY Createddate DESC
                                     ];

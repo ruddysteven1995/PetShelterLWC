@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Animal_Identifier__c</fullName>
+    <description>References the parent Animal record associated with this animal detail record</description>
+    <inlineHelpText>Select the Animal record this detail belongs to</inlineHelpText>
+    <label>Animal Identifier</label>
+    <referenceTo>Animal__c</referenceTo>
+    <relationshipLabel>Animal Details</relationshipLabel>
+    <relationshipName>Animal_Details</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

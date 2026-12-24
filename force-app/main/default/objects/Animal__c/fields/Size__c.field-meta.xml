@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Size__c</fullName>
+    <description>Specifies the size category of the animal based on its physical measurements</description>
+    <inlineHelpText>Select the size category that best matches the animal&apos;s current size</inlineHelpText>
+    <label>Size</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Tiny (10 - 36 cm)</fullName>
+                <default>false</default>
+                <label>Tiny (10 - 36 cm)</label>
+            </value>
+            <value>
+                <fullName>Small (36 - 46 cm)</fullName>
+                <default>false</default>
+                <label>Small (36 - 46 cm)</label>
+            </value>
+            <value>
+                <fullName>Medium (46 - 71 cm)</fullName>
+                <default>false</default>
+                <label>Medium (46 - 71 cm)</label>
+            </value>
+            <value>
+                <fullName>Large (71 - 82 cm)</fullName>
+                <default>false</default>
+                <label>Large (71 - 82 cm)</label>
+            </value>
+            <value>
+                <fullName>Extra Large (82 - 110 cm)</fullName>
+                <default>false</default>
+                <label>Extra Large (82 - 110 cm)</label>
+            </value>
+            <value>
+                <fullName>Over 110 cm</fullName>
+                <default>false</default>
+                <label>Over 110 cm</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

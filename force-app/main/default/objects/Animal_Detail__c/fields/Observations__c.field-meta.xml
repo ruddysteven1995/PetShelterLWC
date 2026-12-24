@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Observations__c</fullName>
+    <description>Stores relevant observations about the animal, including its behavior, personality, habits, and general condition</description>
+    <inlineHelpText>Enter any relevant observations about the animal, such as its behavior, temperament, habits, or special needs</inlineHelpText>
+    <label>Observations</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

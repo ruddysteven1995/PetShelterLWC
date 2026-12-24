@@ -15,7 +15,7 @@ export default class CreateNewAnimal extends LightningModal {
 
     @api detailRecordId;
     detailObjectApiName = 'Animal_Detail__c';
-    detailFields =['Observations__c', 'Special_Observations__c', 'Presentation__c'];
+    detailFields =['Observations__c', 'Presentation__c'];
 
     newAnimalData = {};
 
