@@ -12,7 +12,7 @@ export default class Container extends LightningElement {
     dogsBreedList;
     
     animalRecords;
-    showEmptyHeader = true;
+    showEmptyHeader = false;
     isLoading = true;
 
     newAnimalCreated;
@@ -29,6 +29,7 @@ export default class Container extends LightningElement {
     }
 
     connectedCallback() {
+        this.showEmptyHeader = true;
         if (!this.defaultPhotoURL) {
             this.handleCustomSettings();
         }
@@ -47,7 +48,7 @@ export default class Container extends LightningElement {
     handleGetAnimalRecords(event) {
         this.animalRecords = event.detail;
 
-        if (this.animalRecords && this.animalRecords.length > 1) {
+        if (this.animalRecords && this.animalRecords.length > 0) {
             this.showEmptyHeader = false
         }
         this.isLoading = false;

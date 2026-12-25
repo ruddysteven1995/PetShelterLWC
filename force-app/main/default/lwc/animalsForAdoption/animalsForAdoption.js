@@ -1,4 +1,4 @@
-import { LightningElement, wire, api } from 'lwc';
+import { LightningElement } from 'lwc';
 import getAnimalsList from "@salesforce/apex/AnimalShelterController.getAnimalsList";
 import { NavigationMixin } from "lightning/navigation";
 
@@ -10,6 +10,7 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
     currentPage = 1;
     recordsperpage = 8;
     totalPages = 1;
+    pages = [];
 
     statusOptions = [
         { label: 'All', value: 'AllStatus' },
@@ -27,25 +28,21 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
     recordsFiltered;
     isFiltered = false;
 
-    @wire(getAnimalsList)
-    wiredAnimals({ data }) {
-        if (data) {
-            this.animalsList = data;
-            this.recordsFiltered = this.animalsList;
-            this.setRecordsToDisplay();
-            this.sendEventToParent(this.animalsList);
-        }
+    connectedCallback() {
+        this.loadAnimals();
     }
 
-    @api
-    refreshList(newAnimal) {
-        newAnimal = JSON.parse(JSON.stringify(newAnimal));
-        let newData = [...this.animalsList];
-        newData.unshift(newAnimal)
-        this.animalsList = newData;
-        this.recordsFiltered = newData;
-        this.sortByFilter();
-        this.sendEventToParent(newData);
+    loadAnimals() {
+        getAnimalsList()
+            .then(data => {
+                this.animalsList = data;
+                this.recordsFiltered = this.animalsList;
+                this.setRecordsToDisplay();
+                this.sendEventToParent(this.animalsList);
+            })
+            .catch(error => {
+                console.error('Error loading animals:', error);
+            });
     }
 
     sendEventToParent(animalsList) {

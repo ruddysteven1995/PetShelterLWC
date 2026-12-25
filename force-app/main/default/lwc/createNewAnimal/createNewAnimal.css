@@ -1,3 +1,12 @@
 .hidden{
     display:none;
 }
+
+.save-button {
+    --slds-c-button-brand-color-background: #00BD60; 
+    --slds-c-button-brand-color-border: #00BD60; 
+    --slds-c-button-brand-color-background-hover: #00A653;
+    --slds-c-button-brand-color-border-hover: #00A653; 
+    --slds-c-button-brand-text-color: white; 
+    --slds-c-button-brand-color-background-active: #008F47;
+}
