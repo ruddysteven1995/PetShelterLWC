@@ -1,10 +1,16 @@
 <template>
-    <lightning-record-edit-form object-api-name={animalObjectApiName} record-id={animalRecordId} 
-                                onsubmit={handleSubmit} onsuccess={handleSuccessAnimal} 
-                                onerror={handleError} data-id="animalForm">
+    <lightning-record-edit-form 
+                object-api-name={animalObjectApiName} 
+                record-id={animalRecordId} 
+                onsubmit={handleSubmit} 
+                onsuccess={handleSuccessAnimal} 
+                onerror={handleError} 
+                data-id="animalForm">
         <lightning-modal-header label={title}></lightning-modal-header>
         <lightning-modal-body>
-            <template for:each={animalFields} for:item="field">
+            <template 
+                    for:each={animalFields} 
+                    for:item="field">
                 <lightning-input-field key={field} field-name={field} onchange={handleFieldChange}></lightning-input-field>
             </template>
             <template lwc:if={showDogBreed}>

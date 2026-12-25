@@ -124,10 +124,6 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
     }
 
     get showButtons() {
-        let result = true;
-        if (this.totalRecords <= 0 && !this.recordsFiltered) {
-            result = false;
-        }
-        return result;
+        return this.totalRecords > 0 || this.recordsFiltered?.length > 0;
     }
 }

@@ -17,16 +17,16 @@
                     </div>
                 </lightning-layout-item>
             </template>
-            <lightning-layout-item padding="around-small" size="12">
-                <c-animals-for-adoption onsendanimalrecords={handleGetAnimalRecords}></c-animals-for-adoption>
-            </lightning-layout-item>
             <template lwc:if={showEmptyHeader}>
                 <lightning-layout-item padding="around-small" size="12">
                     <div class="slds-align_absolute-center">
-                        <p>No animals registered yet. </p>
+                        <p>No animals registered yet.</p>
                     </div>
                 </lightning-layout-item>
             </template>
+            <lightning-layout-item padding="around-small" size="12">
+                <c-animals-for-adoption onsendanimalrecords={handleGetAnimalRecords}></c-animals-for-adoption>
+            </lightning-layout-item>
         </lightning-layout>
     </div>
 </template>
