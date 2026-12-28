@@ -1,47 +1,83 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import getAnimalsList from "@salesforce/apex/AnimalShelterController.getAnimalsList";
 import { NavigationMixin } from "lightning/navigation";
+import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
+import ANIMAL_OBJECT from '@salesforce/schema/Animal__c';
+import TYPE_FIELD from '@salesforce/schema/Animal__c.Type__c';
+import STATUS_FIELD from '@salesforce/schema/Animal__c.Status__c';
 
 export default class AnimalsForAdoption extends NavigationMixin(LightningElement) {
     
-    animalsList;
-    recordsToDisplay;
+    animalsList = [];
+    recordsToDisplay = [];
     totalRecords;
     currentPage = 1;
     recordsperpage = 8;
     totalPages = 1;
     pages = [];
 
-    statusOptions = [
-        { label: 'All', value: 'AllStatus' },
-        { label: 'Created', value: 'Created' },
-        { label: 'Possible Candidate', value: 'Possible Candidate' },
-        { label: 'Adopted', value: 'Adopted' }
-    ]
-    typeOptions = [
-        { label: 'All', value: 'AllType' },
-        { label: 'Dog', value: 'Dog' },
-        { label: 'Cat', value: 'Cat' },
-        { label: 'Rabbit', value: 'Rabbit' }
-    ]
     filters = {};
-    recordsFiltered;
-    isFiltered = false;
+    recordsFiltered = [];
 
     connectedCallback() {
         this.loadAnimals();
     }
 
+    @wire(getObjectInfo, { objectApiName: ANIMAL_OBJECT })
+    objectInfo;
+
+    @wire(getPicklistValues, {
+        recordTypeId: '$objectInfo.data.defaultRecordTypeId',
+        fieldApiName: TYPE_FIELD
+    })
+    typePicklistValues;
+
+    @wire(getPicklistValues, {
+        recordTypeId: '$objectInfo.data.defaultRecordTypeId',
+        fieldApiName: STATUS_FIELD
+    })
+    statusPicklistValues;
+
+    get typeOptions() {
+        return [
+            { label: 'All', value: '' },
+            ...(this.typePicklistValues?.data?.values || []).map(item => ({
+                label: item.label,
+                value: item.value
+            }))
+        ];
+    }
+
+    get statusOptions() {
+        return [
+            { label: 'All', value: '' },
+            ...(this.statusPicklistValues?.data?.values || []).map(item => ({
+                label: item.label,
+                value: item.value
+            }))
+        ];
+    }
+
     loadAnimals() {
+        this.sendLoadingEvent(true);
         getAnimalsList()
             .then(data => {
-                this.animalsList = data;
-                this.recordsFiltered = this.animalsList;
-                this.setRecordsToDisplay();
+                this.animalsList = (Array.isArray(data) ? data : []).map(animal => ({
+                    ...animal,
+                    Animal_Details__r: Array.isArray(animal.Animal_Details__r)
+                        ? animal.Animal_Details__r
+                        : []
+                }));
+                this.sortByFilter();
                 this.sendEventToParent(this.animalsList);
             })
             .catch(error => {
                 console.error('Error loading animals:', error);
+                this.animalsList = [];
+                this.sortByFilter();
+            })
+            .finally(() => {
+                this.sendLoadingEvent(false);
             });
     }
 
@@ -64,63 +100,83 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
     }
 
     setRecordsToDisplay() {
-        if (this.animalsList && this.animalsList.length > 0) {
-            this.totalRecords = this.recordsFiltered.length;
-            this.currentPage = 1;
-            this.totalPages = Math.ceil(this.totalRecords / this.recordsperpage);
-            this.preparePaginationList();
+        this.totalRecords = this.recordsFiltered.length;
+        this.currentPage = 1;
+        this.totalPages = Math.ceil(
+            this.totalRecords / this.recordsperpage
+        );
+        this.preparePaginationList();
+        this.generatePageNumbers();
+    }
+
+    generatePageNumbers() {
+        this.pages = [];
+        for (let i = 1; i <= this.totalPages; i++) {
+            this.pages.push({
+                number: i,
+                variant: i === this.currentPage ? 'brand' : 'neutral'
+            });
         }
     }
 
+    handlePageClick(event) {
+        this.currentPage = parseInt(event.target.dataset.page, 10);
+
+        this.preparePaginationList();
+        this.generatePageNumbers();
+    }
+
     preparePaginationList() {
+        const records = this.recordsFiltered || [];
         let begin = (this.currentPage - 1) * parseInt(this.recordsperpage);
         let end = parseInt(begin) + parseInt(this.recordsperpage);
         this.recordsToDisplay = this.recordsFiltered.slice(begin, end);
     }
 
     handleChangeFilter(event) {
-        this.isFiltered = true;
-        let value = event.target.value;
-        let fieldName = event.target.name;
-        
-        this.filters[fieldName] = value
+        const fieldName = event.target.name;
+        const value = event.detail.value;
+        this.filters = {
+            ...this.filters,
+            [fieldName]: value
+        };
         this.sortByFilter();
     }
 
     sortByFilter() {
-        let result = this.animalsList;
-        for (const key in this.filters) {
-            result = result.filter(item => {
-                if ((this.filters[key]).includes('All')) {
-                    return item
-                } else {
-                    return item[key] == this.filters[key]
-                }
-            });
-        }
+        let result = [...this.animalsList];
+        Object.entries(this.filters).forEach(([field, value]) => {
+            if (value) {
+                result = result.filter(item => item[field] === value);
+            }
+        });
         this.recordsFiltered = result;
         this.setRecordsToDisplay();
     }
 
-    handlePrevPage() {
-        this.currentPage -= 1;
-        this.preparePaginationList();
-    }    
-
-    handleNextPage() {
-        this.currentPage += 1;
-        this.preparePaginationList();
+    @api
+    refreshList() {
+        this.loadAnimals();
     }
 
-    get disablePrevious(){ 
-        return this.currentPage <= 1;
+    get hasRecords() {
+        return this.recordsToDisplay.length > 0;
     }
 
-    get disableNext(){ 
-        return this.currentPage >= this.totalPages;
+    get showPagination() {
+        return this.totalPages > 1;
     }
 
-    get showButtons() {
-        return this.totalRecords > 0 || this.recordsFiltered?.length > 0;
+    handleClearFilters() {
+        this.filters = {};
+        this.sortByFilter();
+    }
+
+    sendLoadingEvent(isLoading) {
+        this.dispatchEvent(
+            new CustomEvent('loadingchange', {
+                detail: isLoading
+            })
+        );
     }
 }

@@ -1,18 +1,43 @@
 <template>
-    <div class="">
-        <lightning-layout horizontal-align="center" multiple-rows="">
-            <template lwc:if={isLoading}>
-                <lightning-layout-item padding="around-large" size="12">
-                    <div class="slds-is-relative">
-                        <lightning-spinner alternative-text="Loading"></lightning-spinner>
-                    </div>
-                </lightning-layout-item>
-            </template>
-            <template lwc:else>
-                <lightning-layout-item size="12">
-                    <img src={imageURL} class="img-portrait photo-frame" alt="image preview"> 
-                </lightning-layout-item>
-            </template>
-        </lightning-layout>
-    </div>
+    <lightning-layout horizontal-align="center" multiple-rows>
+        <!-- Loading -->
+        <template lwc:if={isLoading}>
+            <lightning-layout-item padding="around-large" size="12">
+                <div class="slds-is-relative">
+                    <lightning-spinner
+                        alternative-text="Loading animal photo..."
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </lightning-layout-item>
+        </template>
+
+        <!-- Image -->
+        <template lwc:elseif={hasPhoto}>
+            <lightning-layout-item size="12">
+                <div class="photo-frame">
+                    <img
+                        src={imageURL}
+                        class="img-portrait"
+                        alt="Animal photo"
+                        onerror={handleImageError}>
+                </div>
+            </lightning-layout-item>
+        </template>
+
+        <!-- No image -->
+        <template lwc:else>
+            <lightning-layout-item size="12">
+                <div class="empty-photo">
+                    <lightning-icon
+                        icon-name="utility:image"
+                        size="large"
+                        variant="bare">
+                    </lightning-icon>
+                    <p>No photo available</p>
+                </div>
+            </lightning-layout-item>
+        </template>
+
+    </lightning-layout>
 </template>

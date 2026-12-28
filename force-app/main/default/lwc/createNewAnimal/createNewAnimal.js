@@ -96,7 +96,7 @@ export default class CreateNewAnimal extends LightningModal {
         Toast.show({
             label: label,
             message: message,
-            mode: 'sticky',
+            mode: 'dismissible',
             variant: variant
         }, this);
     }

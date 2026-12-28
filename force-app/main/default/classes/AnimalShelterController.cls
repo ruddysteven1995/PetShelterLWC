@@ -40,7 +40,7 @@ public with sharing class AnimalShelterController {
     }
 
     // Get the animals list to display in the main page 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<Animal__c> getAnimalsList(){
         try {
             List<Animal__c> result = [

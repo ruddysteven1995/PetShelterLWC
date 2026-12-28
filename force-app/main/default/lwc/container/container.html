@@ -1,15 +1,18 @@
 <template>
     <div class="main-background">
         <lightning-layout horizontal-align="center" multiple-rows >
+            <!-- Register animal button -->
             <lightning-layout-item padding="around-small" size="12">
                 <lightning-button 
                     variant="brand" 
                     label="Register Animal" 
                     title="Register Animal" 
-                    class="button-color"
+                    class="button-color slds-grid slds-grid_align-end"
                     onclick={handleCreateNewAnimal}>
                 </lightning-button>
             </lightning-layout-item>
+
+            <!-- Dog Spinner -->
             <template lwc:if={isLoading}>
                 <lightning-layout-item padding="around-small" size="12">
                     <div class="slds-is-relative">
@@ -17,6 +20,8 @@
                     </div>
                 </lightning-layout-item>
             </template>
+
+            <!-- Empty list -->
             <template lwc:if={showEmptyHeader}>
                 <lightning-layout-item padding="around-small" size="12">
                     <div class="slds-align_absolute-center">
@@ -24,8 +29,13 @@
                     </div>
                 </lightning-layout-item>
             </template>
+
+            <!-- Animals list -->
             <lightning-layout-item padding="around-small" size="12">
-                <c-animals-for-adoption onsendanimalrecords={handleGetAnimalRecords}></c-animals-for-adoption>
+                <c-animals-for-adoption
+                    onsendanimalrecords={handleGetAnimalRecords}
+                    onloadingchange={handleLoadingChange}>
+                </c-animals-for-adoption>
             </lightning-layout-item>
         </lightning-layout>
     </div>

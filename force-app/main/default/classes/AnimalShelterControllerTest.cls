@@ -6,13 +6,13 @@ public class AnimalShelterControllerTest {
 
     @TestSetup
     static void makeData(){
-        String IMG_URL = 'http://www.test.com.images';
-        String API_URL = 'http://www.api.com/api';
+        // String IMG_URL = 'http://www.test.com.images';
+        // String API_URL = 'http://www.api.com/api';
 
-        Animal_Shelter_Settings__c record = new Animal_Shelter_Settings__c();
-        record.Default_Image_Url__c = IMG_URL;
-        record.Dog_Breed_API__c = API_URL;
-        insert record;
+        // Animal_Shelter_Settings__c record = new Animal_Shelter_Settings__c();
+        // record.Default_Image_Url__c = IMG_URL;
+        // record.Dog_Breed_API__c = API_URL;
+        // insert record;
     }
     
     @IsTest

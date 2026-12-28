@@ -5,19 +5,34 @@
         <lightning-modal-header label={title}></lightning-modal-header>
         <!-- Modal body -->
         <lightning-modal-body>
-            <template for:each={animalFields} for:item="field">
-                <lightning-input-field key={field} field-name={field}
-                    onchange={handleFieldChange}></lightning-input-field>
-            </template>
-            <template lwc:if={showDogBreed}>
-                <lightning-combobox name="Breed" label="Breed" value={dogBreedSelected} placeholder="Select a Breed"
-                    options={dogsBreedList} onchange={handleChangeComboBox}>
-                </lightning-combobox>
-            </template>
-            <template lwc:else>
-                <lightning-input-field field-name='Breed__c'></lightning-input-field>
-            </template>
-
+            <lightning-layout multiple-rows>
+                <template for:each={animalFields} for:item="field">
+                    <lightning-layout-item key={field} size="6" padding="horizontal-small" flexibility="grow">
+                        <lightning-input-field
+                            field-name={field}
+                            onchange={handleFieldChange}>
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                </template>
+                <lightning-layout-item size="6" padding="horizontal-small" flexibility="grow">
+                    <template lwc:if={showDogBreed}>
+                        <lightning-combobox
+                            name="Breed"
+                            label="Breed"
+                            value={dogBreedSelected}
+                            placeholder="Select a Breed"
+                            options={dogsBreedList}
+                            onchange={handleChangeComboBox}>
+                        </lightning-combobox>
+                    </template>
+    
+                    <template lwc:else>
+                        <lightning-input-field field-name="Breed__c">
+                        </lightning-input-field>
+                    </template>
+                </lightning-layout-item>
+            </lightning-layout>
+            </br>
             <!-- More details about the animal -->
             <div class="slds-section slds-is-open">
                 <h3 class="slds-section__title slds-theme_shade">
@@ -26,10 +41,16 @@
                 <div class="slds-section__content">
                     <lightning-record-edit-form object-api-name={detailObjectApiName} record-id={detailRecordId}
                         data-id="detailForm">
-                        <template for:each={detailFields} for:item="field">
-                            <lightning-input-field key={field} field-name={field}
-                                data-id="detailFields"></lightning-input-field>
-                        </template>
+                        <lightning-layout multiple-rows>
+                            <template for:each={detailFields} for:item="field">
+                                <lightning-layout-item key={field} size="6" padding="horizontal-small">
+                                    <lightning-input-field
+                                        field-name={field}
+                                        data-id="detailFields">
+                                    </lightning-input-field>
+                                </lightning-layout-item>
+                            </template>
+                        </lightning-layout>
                         <!-- Animal Id For Detail (hidden) -->
                         <lightning-input-field field-name="Animal_Id__c" data-id="animalId"
                             class="hidden"></lightning-input-field>

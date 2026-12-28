@@ -1,47 +1,89 @@
+
 public with sharing class GetDogPhotosQueue implements Queueable, Database.AllowsCallouts {
+    private static final Integer MAX_CALLOUTS_PER_JOB = 99;
+    private List<Id> animalIds;
 
-    public static String DOG_API_URL = Animal_Shelter_Settings__c.getOrgDefaults().Dog_Breed_API__c;
-
-    // List of Animals that should be update
-    List<Animal__c> toUpdate = new List<Animal__c>();
-    public GetDogPhotosQueue(List<Animal__c> toUpdate){
-        this.toUpdate = toUpdate;
+    public GetDogPhotosQueue(List<Id> animalIds) {
+        this.animalIds = animalIds;
     }
-    
+
     public void execute(QueueableContext context) {
-        List<Animal__c> newRecordsToUpdate = new List<Animal__c>();
-        Integer count = 1;
-        for(Integer i = 0; i < toUpdate.size(); i++) {
-            // Avoiding hitting limits
-            if (count <= 99) {
-                Animal__c currentRecord = toUpdate.get(i);
-                String breed = (currentRecord.Breed__c.replaceAll(' ', '/')).toLowerCase();
-                HTTP h = new Http();
-                HTTPRequest req = new HTTPRequest();
-                req.setEndpoint(DOG_API_URL + 'breed/' + breed + '/images/random');
-                req.setMethod('GET');
-    
-                HTTPResponse res = h.send(req);
-                if (res.getStatusCode() == 200) {
-                    Map<String, Object> bodyResponse = (Map<String, Object>)JSON.deserializeUntyped(res.getBody());
-                    String message = (String)bodyResponse.get('message');
-                    currentRecord.Photo_URL__c = message;
-                    newRecordsToUpdate.add(currentRecord);
-                } else {
-                    system.debug('Error in request');
-                    system.debug(res.getBody());
+        Animal_Shelter_Settings__c settings = Animal_Shelter_Settings__c.getOrgDefaults();
+        if (settings == null || String.isBlank(settings.Dog_Breed_API__c)) {
+            throw new AnimalPhotoConfigurationException('Dog API URL is not configured.');
+        }
+
+        String apiUrl = settings.Dog_Breed_API__c;
+
+        // Retrieve Animals
+        List<Animal__c> animals = [
+                                    SELECT Id, Breed__c, Photo_URL__c
+                                    FROM Animal__c
+                                    WHERE Id IN :animalIds
+                                ];
+
+        List<Animal__c> recordsToUpdate = new List<Animal__c>();
+        List<Id> remainingAnimalIds = new List<Id>();
+
+        Http http = new Http();
+        Integer calloutCount = 0;
+
+        for (Integer i = 0; i < animals.size(); i++) {
+            // Check callout limit
+            if (calloutCount >= MAX_CALLOUTS_PER_JOB) {
+                for (Integer j = i; j < animals.size(); j++) {
+                    remainingAnimalIds.add(animals[j].Id);
                 }
-            } else {
                 break;
             }
-            count++;
-        }
-        update newRecordsToUpdate;
-        if (count > 99) {
-            for(Integer i = 0; i < 99; i++) {
-                toUpdate.remove(0);
+
+            Animal__c currentAnimal = animals[i];
+
+            // Skip animals without a breed
+            if (String.isBlank(currentAnimal.Breed__c)) {
+                continue;
             }
-            System.enqueueJob(new GetDogPhotosQueue(toUpdate), 0);
+
+            String breed = currentAnimal.Breed__c.trim().replace(' ', '/').toLowerCase();
+
+            try {
+                HttpRequest req = new HttpRequest();
+                req.setEndpoint(apiUrl + 'breed/' + breed + '/images/random');
+                req.setMethod('GET');
+
+                calloutCount++;
+
+                HttpResponse res = http.send(req);
+                if (res.getStatusCode() == 200) {
+                    Map<String, Object> bodyResponse =(Map<String, Object>) JSON.deserializeUntyped(res.getBody());
+
+                    Object message = bodyResponse.get('message');
+
+                    if (message != null && String.isNotBlank(String.valueOf(message))) {
+                        String imageUrl = String.valueOf(message);
+                        if (imageUrl.startsWith('https://') || imageUrl.startsWith('http://')) {
+                            currentAnimal.Photo_URL__c = imageUrl;
+                            recordsToUpdate.add(currentAnimal);
+                        }
+                    }
+                } else {
+                    System.debug('Dog API error: ' + res.getStatusCode());
+                    System.debug(res.getBody());
+                }
+            } catch (Exception e) {
+                System.debug('Error retrieving photo for Animal ' + currentAnimal.Id + ': ' + e.getMessage());
+            }
+        }
+
+        if (!recordsToUpdate.isEmpty()) {
+            update recordsToUpdate;
+        }
+
+        // Process remaining Animals in another Queueable
+        if (!remainingAnimalIds.isEmpty()) {
+            System.enqueueJob(new GetDogPhotosQueue(remainingAnimalIds));
         }
     }
+
+    public class AnimalPhotoConfigurationException extends Exception {}
 }
