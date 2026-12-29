@@ -19,6 +19,8 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
     filters = {};
     recordsFiltered = [];
 
+    isLoading = true;
+
     connectedCallback() {
         this.loadAnimals();
     }
@@ -59,14 +61,13 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
     }
 
     loadAnimals() {
+        this.isLoading = true;
         this.sendLoadingEvent(true);
         getAnimalsList()
             .then(data => {
                 this.animalsList = (Array.isArray(data) ? data : []).map(animal => ({
                     ...animal,
-                    Animal_Details__r: Array.isArray(animal.Animal_Details__r)
-                        ? animal.Animal_Details__r
-                        : []
+                    subtitle: [animal.Sex__c, animal.Breed__c || animal.Type__c].filter(Boolean).join(' · '),
                 }));
                 this.sortByFilter();
                 this.sendEventToParent(this.animalsList);
@@ -77,6 +78,7 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
                 this.sortByFilter();
             })
             .finally(() => {
+                this.isLoading = false;
                 this.sendLoadingEvent(false);
             });
     }
@@ -93,7 +95,7 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
         this[NavigationMixin.Navigate]({
             type: 'standard__recordPage',
             attributes: {
-                recordId: event.target.dataset.id,
+                recordId: event.currentTarget.dataset.id,
                 actionName: 'view',
             },
         });
@@ -177,6 +179,12 @@ export default class AnimalsForAdoption extends NavigationMixin(LightningElement
             new CustomEvent('loadingchange', {
                 detail: isLoading
             })
+        );
+    }
+
+    handleEdit(event) {
+        this.dispatchEvent(
+            new CustomEvent('editanimal', { detail: event.currentTarget.dataset.id })
         );
     }
 }

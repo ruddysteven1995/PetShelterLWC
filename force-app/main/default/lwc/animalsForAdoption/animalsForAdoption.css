@@ -20,12 +20,12 @@
 
 .card-title {
     font-size: 1.5em !important;
-    color: #2ECC71;
+    color: #2e7d32;
     font-weight: 800;
 }
 
 .upppercase-text {
-    text-transform: uppercase;
+    text-transform: capitalize;
 }
 
 .card-first-subtitle {
@@ -85,3 +85,50 @@
     background: #f8f8f8;
     border-radius: 8px;
 }
+
+.title-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+.title-row .card-title {
+    min-width: 0;
+}
+
+.status-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.card-first-subtitle {
+    text-transform: capitalize;
+}
+
+.paginator-button {
+    --slds-c-button-neutral-text-color: #000000;
+    --slds-c-button-text-color: #000000;
+    --slds-c-button-text-color-hover: #000000;
+    --slds-c-button-text-color-focus: #000000;
+}
+
+.icon-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    background: #ffffff;
+    border: 1px solid #c9c9c9;
+    border-radius: 50%;
+    cursor: pointer;
+    --sds-c-icon-color-foreground-default: #2e7d32;
+}
+
+.icon-action lightning-icon {
+    --slds-c-icon-color-foreground-default: #2e7d32;
+    --sds-c-icon-color-foreground-default: #2e7d32;
+    --lwc-colorTextIconDefault: #2e7d32;
+}
+

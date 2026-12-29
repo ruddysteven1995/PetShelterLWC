@@ -45,15 +45,12 @@ public with sharing class AnimalShelterController {
         try {
             List<Animal__c> result = [
                                         SELECT Id, Name__c, Status__c, Type__c, Age_Range__c, 
-                                        Sex__c, Color__c, Size__c, Breed__c, Photo_URL__c, 
-                                        (SELECT Id, Observations__c, Presentation__c FROM Animal_Details__r)
+                                        Sex__c, Color__c, Size__c, Breed__c, Photo_URL__c
                                         FROM Animal__c
                                         ORDER BY Createddate DESC
                                     ];
             return result;
         } catch (Exception e) {
-            system.debug('Some error goes here');
-            system.debug('something failed, so bad, try again ' );
             throw new AuraHandledException(e.getMessage());
         }
     }

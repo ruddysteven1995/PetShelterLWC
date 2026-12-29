@@ -1,6 +1,12 @@
 <template>
-    <lightning-record-edit-form object-api-name={animalObjectApiName} record-id={animalRecordId} onsubmit={handleSubmit}
-        onsuccess={handleSuccessAnimal} onerror={handleError} data-id="animalForm">
+    <lightning-record-edit-form 
+        object-api-name={animalObjectApiName} 
+        record-id={animalRecordId} 
+        onsubmit={handleSubmit}
+        onsuccess={handleSuccessAnimal} 
+        onerror={handleError} 
+        data-id="animalForm"
+        onload={handleLoad}>
         <!-- Modal header -->
         <lightning-modal-header label={title}></lightning-modal-header>
         <!-- Modal body -->
@@ -32,31 +38,6 @@
                     </template>
                 </lightning-layout-item>
             </lightning-layout>
-            </br>
-            <!-- More details about the animal -->
-            <div class="slds-section slds-is-open">
-                <h3 class="slds-section__title slds-theme_shade">
-                    <span class="slds-truncate slds-p-horizontal_small" title="More Details">More Details</span>
-                </h3>
-                <div class="slds-section__content">
-                    <lightning-record-edit-form object-api-name={detailObjectApiName} record-id={detailRecordId}
-                        data-id="detailForm">
-                        <lightning-layout multiple-rows>
-                            <template for:each={detailFields} for:item="field">
-                                <lightning-layout-item key={field} size="6" padding="horizontal-small">
-                                    <lightning-input-field
-                                        field-name={field}
-                                        data-id="detailFields">
-                                    </lightning-input-field>
-                                </lightning-layout-item>
-                            </template>
-                        </lightning-layout>
-                        <!-- Animal Id For Detail (hidden) -->
-                        <lightning-input-field field-name="Animal_Id__c" data-id="animalId"
-                            class="hidden"></lightning-input-field>
-                    </lightning-record-edit-form>
-                </div>
-            </div>
 
         </lightning-modal-body>
         <!-- Modal footer buttons -->

@@ -7,20 +7,18 @@ export default class CreateNewAnimal extends LightningModal {
 
     @api animalRecordId;
     animalObjectApiName = 'Animal__c';
-    animalFields =['Name__c', 'Status__c', 'Type__c', 'Age_Range__c', 'Sex__c', 'Color__c', 'Size__c'];
+    animalFields =['Name__c', 'Facility__c', 'Status__c', 'Type__c', 'Age_Range__c', 'Sex__c', 'Color__c', 'Size__c'];
 
     showDogBreed = false;
     @api dogsBreedList;
     dogBreedSelected;
 
-    @api detailRecordId;
-    detailObjectApiName = 'Animal_Detail__c';
-    detailFields =['Observations__c', 'Presentation__c'];
-
     newAnimalData = {};
 
+    isLoaded = false;
+
     get title() {
-        return this.recordId ? 'Edit Animal' : 'Register New Animal';
+        return this.animalRecordId ? 'Edit Animal' : 'Register New Animal';
     }
 
     handleFieldChange(event) {
@@ -59,21 +57,10 @@ export default class CreateNewAnimal extends LightningModal {
             this.template.querySelectorAll('lightning-input-field[data-id="animalId"]').forEach((field) => {
                 field.value = id;
             });
-            
-            if (this.template.querySelectorAll('lightning-input-field[data-id="detailFields"]')) {
-                let detailFields = {};
-                this.template.querySelectorAll('lightning-input-field[data-id="detailFields"]').forEach((field) => {
-                    detailFields[field.fieldName] = field.value;
-                });
-                this.newAnimalData['Animal_Details__r'] = [detailFields];
-            }
-            
-            this.template.querySelectorAll('lightning-record-edit-form[data-id="detailForm"]')
-            .forEach((form) => {
-                form.submit();
-            });
+
+            const message = this.animalRecordId ? 'Animal updated successfully' : 'Animal registered successfully';
     
-            this.showToast('Success!', 'Animal Registered Successfully', 'success');
+            this.showToast('Success!', message, 'success');
             this.close(this.newAnimalData);
         }
     }
@@ -81,7 +68,6 @@ export default class CreateNewAnimal extends LightningModal {
     handleError(event){
         let message = event.detail.detail;
         this.showToast('Error', message ? message : 'Error Saving record', 'error');
-        this.close('Error: ' + message);
     }
 
     handleChangeComboBox(event) {
@@ -90,6 +76,16 @@ export default class CreateNewAnimal extends LightningModal {
 
     handleCancel() {
         this.close();
+    }
+
+    handleLoad(event) {
+        if (!this.animalRecordId || this.isLoaded) {
+            return;
+        }
+        const fields = event.detail.records[this.animalRecordId].fields;
+        this.showDogBreed = fields.Type__c.value === 'Dog';
+        this.dogBreedSelected = fields.Breed__c.value;
+        this.isLoaded = true;
     }
 
     showToast(label, message, variant) {

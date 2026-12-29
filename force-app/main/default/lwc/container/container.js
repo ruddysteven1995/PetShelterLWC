@@ -35,18 +35,22 @@ export default class Container extends LightningElement {
     }
 
     handleCreateNewAnimal() {
+        this.openAnimalModal();
+    }
+
+    handleEditAnimal(event) {
+        this.openAnimalModal(event.detail);
+    }
+
+    openAnimalModal(animalRecordId) {
         Modal.open({
             size: 'small',
-            animalRecordId: this.recordId,
-            detailRecordId: this.detailRecordId,
+            animalRecordId,
             dogsBreedList: this.dogsBreedList
         }).then((result) => {
             if (result) {
-                const animalsComponent = this.template.querySelector( 'c-animals-for-adoption');
-                if (animalsComponent) {
-                    this.newAnimalCreated = result;
-                    animalsComponent.refreshList();
-                }
+                this.newAnimalCreated = result;
+                this.template.querySelector('c-animals-for-adoption')?.refreshList();
             }
         });
     }
