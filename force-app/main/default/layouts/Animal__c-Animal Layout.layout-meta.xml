@@ -29,6 +29,10 @@
                 <behavior>Edit</behavior>
                 <field>Breed__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Required</behavior>
+                <field>Facility__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -90,6 +94,10 @@
     <relatedLists>
         <fields>NAME</fields>
         <relatedList>Animal_Detail__c.Animal_Identifier__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>Adoption__c.Animal__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>

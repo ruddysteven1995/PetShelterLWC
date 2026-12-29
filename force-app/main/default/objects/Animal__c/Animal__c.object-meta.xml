@@ -156,7 +156,7 @@
     <label>Animal</label>
     <nameField>
         <displayFormat>AN-{00000}</displayFormat>
-        <label>Animal Name</label>
+        <label>Animal Number</label>
         <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Animals</pluralLabel>

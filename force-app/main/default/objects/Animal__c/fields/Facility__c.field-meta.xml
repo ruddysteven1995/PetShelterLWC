@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Facility__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Identifies the shelter facility responsible for housing and managing the animal</description>
+    <inlineHelpText>Select the shelter facility where this animal is currently housed</inlineHelpText>
+    <label>Facility</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Animals</relationshipLabel>
+    <relationshipName>Animals</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

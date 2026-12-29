@@ -13,8 +13,13 @@
             <sorted>false</sorted>
             <value>
                 <fullName>New Arrival</fullName>
-                <default>false</default>
+                <default>true</default>
                 <label>New Arrival</label>
+            </value>
+            <value>
+                <fullName>Available for Adoption</fullName>
+                <default>false</default>
+                <label>Available for Adoption</label>
             </value>
             <value>
                 <fullName>Under Assessment</fullName>
@@ -22,9 +27,9 @@
                 <label>Under Assessment</label>
             </value>
             <value>
-                <fullName>Available for Adoption</fullName>
+                <fullName>Reserved</fullName>
                 <default>false</default>
-                <label>Available for Adoption</label>
+                <label>Reserved</label>
             </value>
             <value>
                 <fullName>Adoption Pending</fullName>

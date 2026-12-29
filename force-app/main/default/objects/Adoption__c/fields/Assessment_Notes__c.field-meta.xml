@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assessment_Notes__c</fullName>
+    <description>Contains notes and observations recorded during the applicant&apos;s adoption assessment</description>
+    <inlineHelpText>Record relevant observations about the applicant&apos;s suitability, living environment, and ability to care for the animal</inlineHelpText>
+    <label>Assessment Notes</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

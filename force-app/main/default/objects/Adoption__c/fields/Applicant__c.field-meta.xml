@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applicant__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Identifies the contact who submitted the adoption application</description>
+    <inlineHelpText>Select the contact who is applying to adopt this animal</inlineHelpText>
+    <label>Applicant</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Adoptions</relationshipLabel>
+    <relationshipName>Adoptions</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
